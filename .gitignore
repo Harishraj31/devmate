@@ -1,0 +1,6 @@
+venv/
+sandbox/
+drafts/
+tasks.db
+__pycache__/
+.env
