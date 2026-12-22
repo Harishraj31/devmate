@@ -112,6 +112,20 @@ def ask(messages):
     return "I stopped after too many tool calls."
 
 
+CHANGES = ("add_task", "complete_task", "organise_folder", "save_draft")
+
+
+def with_approval(name, func):
+    def wrapper(**args):
+        if input(f"  Allow {name} {args}? [y/n]: ").strip().lower() != "y":
+            return "The user said no. Nothing was changed."
+        return func(**args)
+    return wrapper
+
+
+for name in CHANGES:
+    FUNCTIONS[name] = with_approval(name, FUNCTIONS[name])
+
 def main():
     run("CREATE TABLE IF NOT EXISTS tasks "
         "(id INTEGER PRIMARY KEY, title TEXT NOT NULL, done INTEGER DEFAULT 0)")
@@ -135,6 +149,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 
